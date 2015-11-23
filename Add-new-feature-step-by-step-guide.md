@@ -12,15 +12,16 @@ io.reist.sendbox<br />
   |_di (optional)
 
 ### Create your view and presenter
-Implement your view (activity or fragment) and presenter (business logic layer) and make them inherit BaseFragment (BaseActivity) and BasePresenter with provides clean interfaces with simple instructions.
-View should also implement View interface. Like so
+Implement your view (activity or fragment) and presenter (business logic layer) and make them inherit BaseFragment (BaseActivity) and BasePresenter which provides clean interfaces with simple instructions.
+Your Activity/Fragment should also implement View interface. Like so
 ```
 public class TestFragment extends BaseFragment<TestPresenter, TestComponent> implements TestView 
 ```
+TestView is an interface describing interaction between View and Presenter
 
 ### Creating dagger2 component
 BaseFragment make you implement inject method.
-Like so:
+Which should look like so:
 ```
 @Override
 protected void inject(Object component) {

@@ -35,4 +35,8 @@ But to make things not that simple and obvious Visum has some 'in house' impleme
 * [VisumAccountAuthenticatorActivity](https://github.com/ragnor-rs/visum/blob/develop/src/main/java/io/reist/visum/view/VisumAccountAuthenticatorActivity.java), the same as VisumActivity, but extended from AccountAuthenticatorActivity. For those who love android AuthenticatorManager.
 * [VisumFragment](https://github.com/ragnor-rs/visum/blob/develop/src/main/java/io/reist/visum/view/VisumFragment.java), attaches presenter in onViewCreated() and when fragments becomes visible after being hidden, detaches in onDestroyView() and when fragment is hidden.
 * [VisumWidget](https://github.com/ragnor-rs/visum/blob/develop/src/main/java/io/reist/visum/view/VisumWidget.java), For you, lover of custom android.Views! Attaches presenter in onAttachedToWindow(), detaches in onDetachedFromWindow().
+
+If you navigated to one of the described above view. You could notice that **VisumViews** implementation are not that trivial as you could expect. This is because those have one more interface, that we hadn't talked yet. And that's whet Visum proudly presents you **VisumClient**.
+
+##(**VisumClient**)[https://github.com/ragnor-rs/visum/blob/develop/src/main/java/io/reist/visum/VisumClient.java]
  

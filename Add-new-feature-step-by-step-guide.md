@@ -1,3 +1,5 @@
+(this page is out of date)
+
 ### Create new package
 Create new package side by side with core and app packages. The package should have the following structure:
 

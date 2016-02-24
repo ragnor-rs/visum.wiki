@@ -57,10 +57,17 @@ If you are using one of default **VisumClient** implementations
 * [VisumFragment](https://github.com/ragnor-rs/visum/blob/develop/src/main/java/io/reist/visum/view/VisumFragment.java)
 * [VisumWidget](https://github.com/ragnor-rs/visum/blob/develop/src/main/java/io/reist/visum/view/VisumWidget.java). 
 <br/>
-Yeah, they all are alse **VisumView**, but these are just **VisumClients**:
+Yeah, they all are also **VisumView**, but following are just **VisumClients**:
 <br/>
 * [VisumIntentServive](https://github.com/ragnor-rs/visum/blob/develop/src/main/java/io/reist/visum/model/VisumService.java)
 * [VisumAndroidService](https://github.com/ragnor-rs/visum/blob/develop/src/main/java/io/reist/visum/VisumAndroidService.java)
+So if you using one of default VisumClient implementation (listed above) you just need to implement `inject(Object)` method. And implementation is always trivial:
+```
+    @Override
+    public void inject(Object from) {
+        ((MyComponent) from).inject(this);
+    }
+```
 
 ##ComponentCache
 Is a cache which holds all your alive components. You manually add and remove Components which leads to manual component scope control. If you are using Visum implementations of **ViewClient** you can not bother about it. VisumActivity, VisumFragment, VisumWidget, VisumAndroidService etc. handles creating and removing components for you.

@@ -42,5 +42,23 @@ If you navigated to one of the described above view. You could notice that **Vis
 Is another side of Visum. You can call it dark if you want. VisumClient helps you organize inversion of control.
 Inversion of control is a powerful concept in programming (find out more)[https://www.wikiwand.com/en/Inversion_of_control]. Lately in android community (Dagger2)[http://google.github.io/dagger/] has become a standard of dependency injection, hence Visum as a modern library uses Dagger2 to help you with your very own DI.
 
-Concept of VisumClient is very simple, but very helpful.
- 
+Concept of VisumClient is simple, but very helpful.
+The idea is that every **View** has a **Presenter** and a **Component** (what is component? find out here)[http://google.github.io/dagger/users-guide].
+The **Presenter** is injected into **View**, it's provided by a **Component**. And the same presenter will always attach to the same View. (Talking about the same view we mean more that same instance of a view. It's same view as a logical concept. To easily distinguish same view from another view is just think about it as the same screen or just the same stuff). This provides you with following benefits:
+Being recreated on orientation changed view itself looses all it data, except you save it manually with saveInstantState. But presenter survives orientation change, which gives you a lot of afford not needing to reload big amounts of data.
+To implement this behavior Visum requires you to:
+1. Implement (**ComponentCache**)[https://github.com/ragnor-rs/visum/blob/develop/src/main/java/io/reist/visum/ComponentCache.java]and provide it via (**ComponentCacheProvider**)[https://github.com/ragnor-rs/visum/blob/develop/src/main/java/io/reist/visum/ComponentCacheProvider.java]. 
+2. Provide same instance of **ComponentCache** to all classes implementing VisumClient. There's an interface  **ComponentCacheProvider** for the class which holds instance of **ComponentCache**. Usually it's your Application class.
+3. Implement VisumClient by a client class.
+
+If you are using one of default **VisumClient** implementations
+* [VisumActivity](https://github.com/ragnor-rs/visum/blob/develop/src/main/java/io/reist/visum/view/VisumActivity.java)
+* [VisumAccountAuthenticatorActivity](https://github.com/ragnor-rs/visum/blob/develop/src/main/java/io/reist/visum/view/VisumAccountAuthenticatorActivity.java)
+* [VisumFragment](https://github.com/ragnor-rs/visum/blob/develop/src/main/java/io/reist/visum/view/VisumFragment.java)
+* [VisumWidget](https://github.com/ragnor-rs/visum/blob/develop/src/main/java/io/reist/visum/view/VisumWidget.java). 
+Yeah, they all are alse **VisumView**, but these are just VisumClients:
+* [VisumIntentServive](https://github.com/ragnor-rs/visum/blob/develop/src/main/java/io/reist/visum/model/VisumService.java)
+* [VisumAndroidService](https://github.com/ragnor-rs/visum/blob/develop/src/main/java/io/reist/visum/VisumAndroidService.java)
+
+##ComponentCache
+Is a cache which holds all your alive components. You manually add and remove Components which leads to manual component scope control. If you are using Visum implementations of **ViewClient** you can not bother about it. VisumActivity, VisumFragment, VisumWidget, VisumAndroidService etc. handles creating and removing components for you.

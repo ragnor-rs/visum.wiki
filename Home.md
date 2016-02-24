@@ -14,4 +14,6 @@ Get familiar with Visum!
 #Getting familiar.
 Let's build simple app stap by step getting familiar with visum structure.
 
-First of all please refer to [MVP definition](http://www.wikiwand.com/en/Model–view–presenter)
+First of all please refer to [MVP definition](http://www.wikiwand.com/en/Model–view–presenter) to be shure we talking about the same thing.
+ 
+Now let's build our MVPed app. Cross the android Visum correspondes as View following android components: Activity, Fragment and adnroid.View (We refer to android.View mentioning package name to distinguish it from View from M**V**P)

@@ -61,6 +61,7 @@ Yeah, they all are also **VisumView**, but following are just **VisumClients**:
 <br/>
 * [VisumIntentServive](https://github.com/ragnor-rs/visum/blob/develop/src/main/java/io/reist/visum/model/VisumService.java)
 * [VisumAndroidService](https://github.com/ragnor-rs/visum/blob/develop/src/main/java/io/reist/visum/VisumAndroidService.java)
+<br/>
 So if you using one of default VisumClient implementation (listed above) you just need to implement `inject(Object)` method. And implementation is always trivial:
 ```
     @Override

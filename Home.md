@@ -56,7 +56,9 @@ If you are using one of default **VisumClient** implementations
 * [VisumAccountAuthenticatorActivity](https://github.com/ragnor-rs/visum/blob/develop/src/main/java/io/reist/visum/view/VisumAccountAuthenticatorActivity.java)
 * [VisumFragment](https://github.com/ragnor-rs/visum/blob/develop/src/main/java/io/reist/visum/view/VisumFragment.java)
 * [VisumWidget](https://github.com/ragnor-rs/visum/blob/develop/src/main/java/io/reist/visum/view/VisumWidget.java). 
-Yeah, they all are alse **VisumView**, but these are just VisumClients:
+<br/>
+Yeah, they all are alse **VisumView**, but these are just **VisumClients**:
+<br/>
 * [VisumIntentServive](https://github.com/ragnor-rs/visum/blob/develop/src/main/java/io/reist/visum/model/VisumService.java)
 * [VisumAndroidService](https://github.com/ragnor-rs/visum/blob/develop/src/main/java/io/reist/visum/VisumAndroidService.java)
 

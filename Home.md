@@ -48,8 +48,8 @@ The **Presenter** is injected into **View**, it's provided by a **Component**. A
 Being recreated on orientation changed view itself looses all it data, except you save it manually with saveInstantState. But presenter survives orientation change, which gives you a lot of afford not needing to reload big amounts of data.
 To implement this behavior Visum requires you to:
 1. Implement (**ComponentCache**)[https://github.com/ragnor-rs/visum/blob/develop/src/main/java/io/reist/visum/ComponentCache.java]and provide it via (**ComponentCacheProvider**)[https://github.com/ragnor-rs/visum/blob/develop/src/main/java/io/reist/visum/ComponentCacheProvider.java]. 
-2. Provide same instance of **ComponentCache** to all classes implementing VisumClient. There's an interface  **ComponentCacheProvider** for the class which holds instance of **ComponentCache**. Usually it's your Application class.
-3. Implement VisumClient by a client class.
+1. Provide same instance of **ComponentCache** to all classes implementing VisumClient. There's an interface  **ComponentCacheProvider** for the class which holds instance of **ComponentCache**. Usually it's your Application class.
+1. Implement VisumClient by a client class.
 
 If you are using one of default **VisumClient** implementations
 * [VisumActivity](https://github.com/ragnor-rs/visum/blob/develop/src/main/java/io/reist/visum/view/VisumActivity.java)

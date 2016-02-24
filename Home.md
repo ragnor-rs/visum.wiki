@@ -27,4 +27,12 @@ is a class that handles attachment and detachment of a **View**.
 It's also empowered with rx steroids, which makes it handle your subscriptions making you not to worry about android **Views** lifecycle. All your rx subscriptions are to be unsubscribed on view detached.Use subscribe() method to gain this benefits.
 
 ##VisumView
-Usually talking about **View** in context of Visum we talk about [**VisumView**](https://github.com/ragnor-rs/visum/blob/develop/src/main/java/io/reist/visum/view/VisumView.java)
+Usually talking about **View** in context of Visum we talk about [**VisumView**](https://github.com/ragnor-rs/visum/blob/develop/src/main/java/io/reist/visum/view/VisumView.java).
+VisumView is a **View** which attaches and detaches VisumPresenter.
+But to make things not that simple and obvious Visum has some 'in house' implementation of VisumView:
+
+* [VisumActivity](https://github.com/ragnor-rs/visum/blob/develop/src/main/java/io/reist/visum/view/VisumActivity.java), attaches presenter in onCreate(), detaches in onDestroy()
+* [VisumAccountAuthenticatorActivity](https://github.com/ragnor-rs/visum/blob/develop/src/main/java/io/reist/visum/view/VisumAccountAuthenticatorActivity.java), the same as VisumActivity, but extended from AccountAuthenticatorActivity. For those who love android AuthenticatorManager.
+* [VisumFragment](https://github.com/ragnor-rs/visum/blob/develop/src/main/java/io/reist/visum/view/VisumFragment.java), attaches presenter in onViewCreated() and when fragments becomes visible after being hidden, detaches in onDestroyView() and when fragment is hidden.
+* [VisumWidget](https://github.com/ragnor-rs/visum/blob/develop/src/main/java/io/reist/visum/view/VisumWidget.java), For you, lover of custom android.Views! Attaches presenter in onAttachedToWindow(), detaches in onDetachedFromWindow().
+ 

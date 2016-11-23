@@ -41,8 +41,8 @@ public class FeatureFragment extends BaseFragment<FeaturePresenter> implements F
     @Inject
     FeaturePresenter presenter;
 
-    public FeatureFragment(int viewId) {
-        super(viewId);
+    public FeatureFragment() {
+        super(FeaturePresenter.VIEW_ID_FEATURE, R.layout.fragment_feature);
     }
  
     /*  implementation of FeatureView  */

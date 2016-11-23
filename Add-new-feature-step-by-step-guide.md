@@ -3,35 +3,76 @@
 ### Create new package
 Create new package side by side with core and app packages. The package should have the following structure:
 
-io.reist.sendbox<br /> 
-|_core<br /> 
-|_app<br /> 
-|_mynewfeature<br /> 
-  |_mvp<br /> 
-  | |_model<br /> 
-  | |_view<br /> 
-  | |_presenter<br /> 
-  |_di (optional)
+io.reist.sanbox  
+|_app  
+|_feature   
+&nbsp;&nbsp;&nbsp;| |  
+&nbsp;&nbsp;&nbsp;| |_model   
+&nbsp;&nbsp;&nbsp;| |_view   
+&nbsp;&nbsp;&nbsp;| |_presenter   
+&nbsp;&nbsp;&nbsp;|__di (optional)
 
 ### Create your view and presenter
-Implement your view (activity or fragment) and presenter (business logic layer) and make them inherit BaseFragment (BaseActivity) and BasePresenter which provides clean interfaces with simple instructions.
+Implement your view (activity or fragment) and presenter (business logic layer) and make them inherit `VisumFragment<P>` (`VisumActivity<P>`) and `VisumPresenter<V>` which provides clean interfaces with simple instructions.
 Your Activity/Fragment should also implement View interface. Like so
-```
-public class TestFragment extends BaseFragment<TestPresenter, TestComponent> implements TestView 
-```
-TestView is an interface describing interaction between View and Presenter
 
-### Creating dagger2 component
-BaseFragment make you implement inject method.
-Which should look like so:
-```
-@Override
-protected void inject(Object component) {
-    ((TestComponent) component).inject(this);
+Create you view interface
+FeatureView is an interface describing interaction between View and Presenter
+```java
+public interface FeatureView {
+  /*  some methods which modifed view  */
 }
 ```
 
-This is made to provide simple api of creating feature-scoped components. Register your component in [SandboxApplication.buildComponentFor()](https://github.com/ragnor-rs/mvp-sandbox/blob/develop/app%2Fsrc%2Fmain%2Fjava%2Fio%2Freist%2Fsandbox%2Fapp%2FSandboxApplication.java#L25) method.
+```java
+@Singleton
+public class FeaturePresenter extends VisumPresenter<FeatureView> {
+    public static final int VIEW_ID_FEATURE = 101;
+
+    @Override
+    protected void onViewAttached(int viewId, @NonNull FeatureView view) {
+        view.someMethod();
+    }
+}
+```
+
+```java
+public class FeatureFragment extends BaseFragment<FeaturePresenter> implements FeatureView
+    @Inject
+    FeaturePresenter presenter;
+
+    public FeatureFragment(int viewId) {
+        super(viewId);
+    }
+ 
+    /*  implementation of FeatureView  */
+    
+    @NonNull
+    @Override
+    public UserListPresenter getPresenter() {
+        return mPresenter;
+    }
+```
+
+### Creating Dagger2 subcomponent
+```java
+@Singleton
+@Subcomponent
+public interface FeatureComponent {
+    void inject(FeatureFragment featureFragment);
+}
+```
+
+This is made to provide simple api of creating feature-scoped components. Register your component in [SandboxComponent](https://github.com/ragnor-rs/visum/blob/develop/demo/src/main/java/io/reist/sandbox/app/SandboxComponent.java#L39) method.
+```java
+@Singleton
+@Subcomponent
+public interface SandboxComponent
+    /* ... */
+
+    FeatureComponent featureComponent();
+}
+```
 
 ### Good to go
 This is pretty much it. You can start coding your beautiful feature now

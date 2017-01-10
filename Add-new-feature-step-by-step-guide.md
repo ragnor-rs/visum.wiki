@@ -13,7 +13,7 @@ io.reist.sanbox
 
 ### Create your view and presenter
 Implement your view (activity or fragment) and presenter and make them inherit `VisumFragment<P>` (`VisumActivity<P>`) and `VisumPresenter<V>` which provides clean interfaces with simple instructions.
-Your Activity/Fragment should also implement View interface. Like so
+Your Activity/Fragment should also implement View interface.
 
 Create you view interface
 FeatureView is an interface describing interaction between View and Presenter

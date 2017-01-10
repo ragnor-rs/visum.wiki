@@ -7,13 +7,12 @@ io.reist.sanbox
 |_app  
 |_feature   
 &nbsp;&nbsp;&nbsp;| |  
-&nbsp;&nbsp;&nbsp;| |_model   
-&nbsp;&nbsp;&nbsp;| |_view   
-&nbsp;&nbsp;&nbsp;| |_presenter   
-&nbsp;&nbsp;&nbsp;|__di (optional)
+&nbsp;&nbsp;&nbsp;| |_model (model layer contains repository, data sources)  
+&nbsp;&nbsp;&nbsp;| |_view (fragments, activities, views and views interfaces)  
+&nbsp;&nbsp;&nbsp;| |_presenter (contain presenter)  
 
 ### Create your view and presenter
-Implement your view (activity or fragment) and presenter (business logic layer) and make them inherit `VisumFragment<P>` (`VisumActivity<P>`) and `VisumPresenter<V>` which provides clean interfaces with simple instructions.
+Implement your view (activity or fragment) and presenter and make them inherit `VisumFragment<P>` (`VisumActivity<P>`) and `VisumPresenter<V>` which provides clean interfaces with simple instructions.
 Your Activity/Fragment should also implement View interface. Like so
 
 Create you view interface
@@ -63,7 +62,7 @@ public interface FeatureComponent {
 }
 ```
 
-This is made to provide simple api of creating feature-scoped components. Register your component in [SandboxComponent](https://github.com/ragnor-rs/visum/blob/develop/demo/src/main/java/io/reist/sandbox/app/SandboxComponent.java#L39) method.
+This is made to provide simple api of creating feature-scoped components. Register your component in [SandboxComponent](https://github.com/ragnor-rs/visum/blob/4bb88cfd5f0be69e551a83345058cb8ce046a9ac/demo/src/main/java/io/reist/sandbox/app/SandboxComponent.java#L39) method.
 ```java
 @Singleton
 @Subcomponent

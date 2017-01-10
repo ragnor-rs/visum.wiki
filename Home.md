@@ -16,7 +16,7 @@ First of all please refer to [MVP definition](http://www.wikiwand.com/en/Modelâ€
  
 Now let's build our MVPed app. Cross the Android Visum corresponds as View following Android components: Activity, Fragment and Android.View (We refer to Android. View mentioning package name to distinguish it from **View** from M**V**P).
 
-Remember all logic that refers to UI, display stuff goes to your View. All logic refers to Android specific problems which demand context stays in **View** (such as handling intents, broadcasts and so on). **Presenter** receives data and pass it to views, gets events from them and update model. **Presenter** shouldn't know anything about Android or Android packaged classes. This will make your testing much easier. **Model** of course all about data handling.
+Remember all logic that refers to UI, display stuff goes to your View. All logic refers to Android specific problems which demand context stays in **View** (such as handling intents, broadcasts and so on). **Presenter** retrieves data from repositories (the model), and pass it in the view, gets user events from view and updates model. **Presenter** shouldn't know anything about Android or Android packaged classes. This will make your testing much easier. **Model** of course all about data handling.
 
 Visum have abstract implementations for your **Views** and **Presenters**
 

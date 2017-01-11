@@ -73,5 +73,37 @@ public interface SandboxComponent
 }
 ```
 
+### Subscribers
+
+VisumPresenter manages rx.Subscriptions which are used to populate the attached views. 
+
+```java
+@Singleton
+public class FeaturePresenter extends VisumPresenter<FeatureView> {
+    public static final int VIEW_ID_FEATURE = 101;
+
+    private final FeatureService featureService;
+
+    @Inject
+    public FeaturePresenter(FeatureService featureService) {
+        this.featureService = featureService;
+    }
+
+    @Override
+    protected void onViewAttached(int viewId, @NonNull FeatureView view) {
+       subscribe(viewId, featureService.getData(), new Subscriber<FeatureResponse>() {
+            
+            /* ... */
+
+            @Override
+            public void onNext(FeatureResponse featureResponse) {
+                view.showResponse(feautureResponse)
+            }
+        });
+    }
+}
+```
+
+
 ### Good to go
-This is pretty much it. You can start coding your beautiful feature now
+This is pretty much it. You can start coding your beautiful feature now.

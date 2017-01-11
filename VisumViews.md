@@ -1,4 +1,4 @@
-Visum has some 'in house' implementation of `VisumView`:
+Default implementations of `VisumView`:
 
 * [VisumActivity](https://github.com/ragnor-rs/visum/blob/bb0bc224894be016c094d114a6410538b40369bc/library/src/main/java/io/reist/visum/view/VisumActivity.java), attaches presenter in `onCreate()`, detaches in `onDestroy()`
 * [VisumAccountAuthenticatorActivity](https://github.com/ragnor-rs/visum/blob/bb0bc224894be016c094d114a6410538b40369bc/library/src/main/java/io/reist/visum/view/VisumAccountAuthenticatorActivity.java), the same as `VisumActivity`, but extended from `AccountAuthenticatorActivity`. For those who love Android `AuthenticatorManager`.

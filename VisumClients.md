@@ -1,4 +1,4 @@
-Default implementations of **VisumClient** 
+Default implementations of `VisumClient` 
 * [VisumActivity](https://github.com/ragnor-rs/visum/blob/bb0bc224894be016c094d114a6410538b40369bc/library/src/main/java/io/reist/visum/view/VisumActivity.java)
 * [VisumAccountAuthenticatorActivity](https://github.com/ragnor-rs/visum/blob/bb0bc224894be016c094d114a6410538b40369bc/library/src/main/java/io/reist/visum/view/VisumAccountAuthenticatorActivity.java)
 * [VisumFragment](https://github.com/ragnor-rs/visum/blob/bb0bc224894be016c094d114a6410538b40369bc/library/src/main/java/io/reist/visum/view/VisumFragment.java)

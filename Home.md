@@ -38,18 +38,9 @@ To implement this behavior Visum requires you to:
 2. Provide same instance of **ComponentCache** to all classes implementations of `VisumClient`. There's an interface  [**ComponentCacheProvider**](https://github.com/ragnor-rs/visum/blob/bb0bc224894be016c094d114a6410538b40369bc/library/src/main/java/io/reist/visum/ComponentCacheProvider.java) for the class which holds instance of **ComponentCache**. Usually it's your Application class.
 3. Implement `VisumClient` by a client class.
 
-Default implementations of **VisumClient** 
-* [VisumActivity](https://github.com/ragnor-rs/visum/blob/bb0bc224894be016c094d114a6410538b40369bc/library/src/main/java/io/reist/visum/view/VisumActivity.java)
-* [VisumAccountAuthenticatorActivity](https://github.com/ragnor-rs/visum/blob/bb0bc224894be016c094d114a6410538b40369bc/library/src/main/java/io/reist/visum/view/VisumAccountAuthenticatorActivity.java)
-* [VisumFragment](https://github.com/ragnor-rs/visum/blob/bb0bc224894be016c094d114a6410538b40369bc/library/src/main/java/io/reist/visum/view/VisumFragment.java)
-* [VisumWidget](https://github.com/ragnor-rs/visum/blob/bb0bc224894be016c094d114a6410538b40369bc/library/src/main/java/io/reist/visum/view/VisumWidget.java). 
-<br/>
-Yeah, they all are also **VisumView**, but following are just **VisumClients**:
-<br/>
-* [VisumIntentServive](https://github.com/ragnor-rs/visum/blob/bb0bc224894be016c094d114a6410538b40369bc/library/src/main/java/io/reist/visum/model/VisumService.java)
-* [VisumAndroidService](https://github.com/ragnor-rs/visum/blob/bb0bc224894be016c094d114a6410538b40369bc/library/src/main/java/io/reist/visum/VisumAndroidService.java)
-<br/>
-So if you using one of default VisumClient implementation (listed above) you just need to implement `inject(Object)` method. And implementation is always trivial:
+ 
+
+So if you using one of [default VisumClient](https://github.com/ragnor-rs/visum/wiki/VisumClients) implementation (listed above) you just need to implement `inject(Object)` method. And implementation is always trivial:
 ```java
     @Override
     public void inject(Object from) {
@@ -60,12 +51,8 @@ So if you using one of default VisumClient implementation (listed above) you jus
 ##VisumView
 Usually talking about **View** in context of Visum we talk about [**VisumView**](https://github.com/ragnor-rs/visum/blob/bb0bc224894be016c094d114a6410538b40369bc/library/src/main/java/io/reist/visum/view/VisumView.java).
 VisumView is a **View** which attaches and detaches `VisumPresenter`.
-But to make things not that simple and obvious Visum has some 'in house' implementation of `VisumView`:
-
-* [VisumActivity](https://github.com/ragnor-rs/visum/blob/bb0bc224894be016c094d114a6410538b40369bc/library/src/main/java/io/reist/visum/view/VisumActivity.java), attaches presenter in `onCreate()`, detaches in `onDestroy()`
-* [VisumAccountAuthenticatorActivity](https://github.com/ragnor-rs/visum/blob/bb0bc224894be016c094d114a6410538b40369bc/library/src/main/java/io/reist/visum/view/VisumAccountAuthenticatorActivity.java), the same as `VisumActivity`, but extended from `AccountAuthenticatorActivity`. For those who love Android `AuthenticatorManager`.
-* [VisumFragment](https://github.com/ragnor-rs/visum/blob/bb0bc224894be016c094d114a6410538b40369bc/library/src/main/java/io/reist/visum/view/VisumFragment.java), attaches presenter in `onViewCreated()` and when fragments becomes visible after being hidden, detaches in `onDestroyView()` and when fragment is hidden.
-* [VisumWidget](https://github.com/ragnor-rs/visum/blob/bb0bc224894be016c094d114a6410538b40369bc/library/src/main/java/io/reist/visum/view/VisumWidget.java), For you, lover of custom Android.Views! Attaches presenter in `onAttachedToWindow()`, detaches in onDetachedFromWindow().
+But to make things not that simple and obvious Visum has some 'in house' implementation of `VisumView`.
+You can find it on page [**VisumViews**.](https://github.com/ragnor-rs/visum/wiki/VisumViews)
 
 If you navigated to one of the described above view. You could notice that **VisumViews** implementation are not that trivial as you could expect. This is because those have one more interface, that we hadn't talked yet. And that's what Visum proudly presents you [**VisumClient**](https://github.com/ragnor-rs/visum/blob/bb0bc224894be016c094d114a6410538b40369bc/library/src/main/java/io/reist/visum/VisumClient.java).
 
